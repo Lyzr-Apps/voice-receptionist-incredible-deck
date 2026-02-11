@@ -12,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Phone, PhoneOff, Mic, Loader2, Upload, Trash2, Download, Settings, Search, Menu, FileText, AlertCircle } from 'lucide-react'
+import { Phone, PhoneOff, Mic, Loader2, Upload, Trash2, Download, Settings, Search, Menu, FileText, AlertCircle, X } from 'lucide-react'
 import { uploadAndTrainDocument, getDocuments, deleteDocuments, SUPPORTED_FILE_TYPES } from '@/lib/ragKnowledgeBase'
 
 // Theme colors - Heritage Premium
@@ -733,6 +733,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('')
   const [outcomeFilter, setOutcomeFilter] = useState<string>('all')
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [callModalOpen, setCallModalOpen] = useState(false)
 
   // Business settings state
   const [businessName, setBusinessName] = useState('My Business')
@@ -831,7 +832,16 @@ export default function Home() {
                   {activeTab === 'dashboard' ? 'Call Dashboard' : 'Business Settings'}
                 </h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                {activeTab === 'dashboard' && (
+                  <Button
+                    onClick={() => setCallModalOpen(true)}
+                    className="bg-accent text-accent-foreground hover:bg-accent/90"
+                  >
+                    <Phone className="h-4 w-4 mr-2" />
+                    Make Test Call
+                  </Button>
+                )}
                 <div className="flex items-center gap-2 px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg border border-emerald-200">
                   <div className="h-2 w-2 bg-emerald-500 rounded-full animate-pulse" />
                   <span className="text-sm font-medium">Active</span>
@@ -1105,6 +1115,23 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Test Call Modal */}
+      {callModalOpen && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-background rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-border/30">
+              <h3 className="text-xl font-semibold font-serif text-foreground">Test Voice Call</h3>
+              <Button variant="ghost" size="sm" onClick={() => setCallModalOpen(false)}>
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
+              <VoiceCallInterface />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
