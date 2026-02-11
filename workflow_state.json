@@ -1,0 +1,30 @@
+{
+  "workflow_type": "voice_ai_receptionist",
+  "agents": {
+    "voice_receptionist_agent": {
+      "agent_id": "698c1bcaf0549712e1216369",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "has_knowledge_base": true,
+      "rag_id": "698c1bb4f37d9ff2403727de",
+      "rag_name": "businessinfokbtabg",
+      "tools": ["googlecalendar"],
+      "voice_enabled": true
+    }
+  },
+  "knowledge_bases": {
+    "business_info_kb": {
+      "rag_id": "698c1bb4f37d9ff2403727de",
+      "rag_name": "businessinfokbtabg",
+      "description": "Business information, FAQs, hours, services for Voice Receptionist"
+    }
+  },
+  "integrations": {
+    "googlecalendar": {
+      "tool_source": "composio",
+      "actions": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS"],
+      "provider_uuid": "6980d819100ddff45dec4e82"
+    }
+  },
+  "created_at": "2026-02-11T00:00:00Z"
+}
